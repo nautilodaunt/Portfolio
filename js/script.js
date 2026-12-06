@@ -1,7 +1,7 @@
 const projects = [
    {
     id: "PriorityTask",
-    index: "02",
+    index: "01",
     title: "PriorityTask",
     tagline: "Distraction free planner",
     shortDescription: "A visual task board app that combines smart sorting with actionable analytics to help you optimize your workflow.",
@@ -57,6 +57,24 @@ const projects = [
     image: [ "./assets/projects/MG2C.gif"],
     github: "",
     demo: "https://www.roblox.com/games/104597782315948/Mine-for-crystals"
+  },
+  {
+    id: "escape-from-chiikawa",
+    index: "04",
+    title: "Escape from Chiikawa",
+    tagline: "1,800 visits · 50 favorites",
+    shortDescription: "A multiplayer Roblox survival game. Vote on a map with your team, gear up, and outlast the creatures chasing you.",
+    description: "Each round starts in a bunker, where players choose their gear and vote on the next map. Once outside, the team fights to survive until the timer runs out. Players can rescue fallen teammates and carry their gear upgrades into future rounds.",
+    features: [
+      "Server-controlled rounds with map voting and boss encounters",
+      "A rescue system that lets teammates carry each other to safety",
+      "Persistent gear progression between rounds"
+    ],
+    technologies: ["Luau", "Roblox Studio"],
+    image: "./assets/projects/escape-from-chiikawa.jpg",
+    imageAlt: "Two Roblox players flee a giant red-eyed cat through a forest.",
+    demo: "https://www.roblox.com/games/120072030160336/ESCAPE-FROM-CHIIKAWA",
+    demoLabel: "Play on Roblox"
   }
 
  
@@ -88,7 +106,7 @@ function renderPortfolio(containerId, dataArray) {
       <article class="project-item reveal" data-project-id="${item.id}">
         <div class="project-image-container" tabindex="0" role="button" aria-label="View details for ${escapeHtml(item.title)}">
           <div class="project-image-wrapper">
-            <img src="${imageSrc}" data-images='${imagesData}' data-current-index="0" alt="${escapeHtml(item.title)} screenshot preview" class="project-image gif-cycle" loading="lazy" />
+            <img src="${imageSrc}" data-images='${imagesData}' data-current-index="0" alt="${escapeHtml(item.imageAlt || item.title + " screenshot preview")}" class="project-image gif-cycle" loading="lazy" />
           </div>
           <span class="project-preview-badge">EXPAND DETAILS</span>
         </div>
@@ -112,8 +130,8 @@ function renderPortfolio(containerId, dataArray) {
               </a>
             ` : ""}
             ${item.demo ? `
-              <a href="${item.demo}" target="_blank" rel="noopener noreferrer" class="btn-text-link" aria-label="Live demo for ${escapeHtml(item.title)}">
-                Demo <span class="link-arrow" aria-hidden="true">↗</span>
+              <a href="${item.demo}" target="_blank" rel="noopener noreferrer" class="btn-text-link" aria-label="${escapeHtml(item.demoLabel || "Live demo")} for ${escapeHtml(item.title)}">
+                ${escapeHtml(item.demoLabel || "Demo")} <span class="link-arrow" aria-hidden="true">↗</span>
               </a>
             ` : ""}
           </div>
@@ -301,7 +319,7 @@ function openProjectModal(projectId, sourceItem = null) {
   const imagesData = Array.isArray(project.image) ? JSON.stringify(project.image) : JSON.stringify([project.image]);
   
   modalImg.src = imageSrc;
-  modalImg.alt = isArt ? project.title : `${project.title} screenshot`;
+  modalImg.alt = project.imageAlt || (isArt ? project.title : `${project.title} screenshot`);
   modalImg.setAttribute('data-images', imagesData);
   modalImg.setAttribute('data-current-index', '0');
   modalImg.classList.add('gif-cycle');
@@ -328,7 +346,7 @@ function openProjectModal(projectId, sourceItem = null) {
   if (project.demo) {
     actionButtonsHtml += `
       <a href="${project.demo}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-        Live Demo <span class="btn-arrow btn-arrow--diagonal"></span>
+        ${escapeHtml(project.demoLabel || "Live Demo")} <span class="btn-arrow btn-arrow--diagonal"></span>
       </a>
     `;
   }
